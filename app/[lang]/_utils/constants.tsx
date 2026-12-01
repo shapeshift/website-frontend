@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { DISCORD_URL } from './urls'
 import { IconActivityRings } from '../_icons/IconActivityRings'
 import { IconBlog } from '../_icons/IconBlog'
 import { IconBulb } from '../_icons/IconBulb'
@@ -22,7 +23,6 @@ import { IconStar } from '../_icons/IconStar'
 import { IconSupport } from '../_icons/IconSupport'
 import { IconTriLink } from '../_icons/IconTriLink'
 import { IconWallet } from '../_icons/IconWallet'
-import { DISCORD_URL } from './urls'
 
 import type { TCardsRowSection, TSupportedChainTypes } from '@/app/[lang]/_components/strapi/types'
 import type { ReactNode } from 'react'
