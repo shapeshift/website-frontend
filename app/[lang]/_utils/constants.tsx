@@ -22,6 +22,7 @@ import { IconStar } from '../_icons/IconStar'
 import { IconSupport } from '../_icons/IconSupport'
 import { IconTriLink } from '../_icons/IconTriLink'
 import { IconWallet } from '../_icons/IconWallet'
+import { DISCORD_URL } from './urls'
 
 import type { TCardsRowSection, TSupportedChainTypes } from '@/app/[lang]/_components/strapi/types'
 import type { ReactNode } from 'react'
@@ -375,7 +376,7 @@ export const footerLinks: Record<string, TAppLink[]> = {
   DAO: appDao,
   Connect: [
     { name: '𝕏', href: 'https://x.com/shapeshift' },
-    { name: 'Discord', href: 'https://discord.gg/shapeshift' },
+    { name: 'Discord', href: DISCORD_URL },
     { name: 'Farcaster', href: 'https://farcaster.xyz/shapeshift' },
   ],
 }
