@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { Button } from '@/app/[lang]/_components/Button'
 import { DEVELOPERS_DICT } from '@/app/[lang]/_utils/dictionary/developers'
+import { DISCORD_URL } from '@/app/[lang]/_utils/urls'
 
 import type { ReactNode } from 'react'
 
@@ -47,7 +48,7 @@ export function DevelopersCta(): ReactNode {
           <p className={'mb-8 text-lg text-white'}>{cta.description}</p>
           <div className={'flex flex-wrap items-center justify-center gap-3.5'}>
             <Button href={'https://widget.shapeshift.com/'} variant={'blue'} title={cta.ctaPrimary} hasArrow />
-            <Button href={'https://discord.gg/shapeshift'} variant={'white'} title={cta.ctaSecondary} />
+            <Button href={DISCORD_URL} variant={'white'} title={cta.ctaSecondary} />
           </div>
         </div>
       </div>

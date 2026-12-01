@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { DISCORD_URL } from './urls'
 import { IconActivityRings } from '../_icons/IconActivityRings'
 import { IconBlog } from '../_icons/IconBlog'
 import { IconBulb } from '../_icons/IconBulb'
@@ -375,7 +376,7 @@ export const footerLinks: Record<string, TAppLink[]> = {
   DAO: appDao,
   Connect: [
     { name: '𝕏', href: 'https://x.com/shapeshift' },
-    { name: 'Discord', href: 'https://discord.gg/shapeshift' },
+    { name: 'Discord', href: DISCORD_URL },
     { name: 'Farcaster', href: 'https://farcaster.xyz/shapeshift' },
   ],
 }

@@ -5,6 +5,8 @@
  ** Supports blog posts, product pages, and organization schema
  ************************************************************************************************/
 
+import { DISCORD_URL } from '@/app/[lang]/_utils/urls'
+
 import type { TBlogPost, TSupportArticle } from '@/app/[lang]/_components/strapi/types'
 
 // Base organization data
@@ -14,7 +16,7 @@ const organizationSchema = {
   name: 'ShapeShift',
   url: 'https://shapeshift.com',
   logo: 'https://shapeshift.com/icon.png',
-  sameAs: ['https://twitter.com/ShapeShift', 'https://discord.com/invite/shapeshift'],
+  sameAs: ['https://twitter.com/ShapeShift', DISCORD_URL],
 }
 
 /**

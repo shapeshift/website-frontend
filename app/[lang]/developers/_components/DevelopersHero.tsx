@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useRef } from 'react'
 
 import { Button } from '@/app/[lang]/_components/Button'
+import { DISCORD_URL } from '@/app/[lang]/_utils/urls'
 import { isDevelopersSwapWidgetEnabled } from '@/app/[lang]/developers/_utils/isDevelopersSwapWidgetEnabled'
 
 import type { ReactNode } from 'react'
@@ -69,7 +70,7 @@ export function DevelopersHero(): ReactNode {
           </p>
           <div className={'mb-8 flex flex-col gap-3 sm:flex-row'}>
             <Button href={'https://widget.shapeshift.com/'} variant={'blue'} title={'Try the Widget'} hasArrow />
-            <Button href={'https://discord.gg/shapeshift'} variant={'white'} title={'Talk with us'} />
+            <Button href={DISCORD_URL} variant={'white'} title={'Talk with us'} />
           </div>
           <div className={'flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400'}>
             {['48+ chains', '18 routing protocols'].map((benefit, index) => (
