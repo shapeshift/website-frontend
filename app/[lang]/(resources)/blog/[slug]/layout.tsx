@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 
+import { getPostDate } from '@/app/[lang]/_utils/getPostDate'
 import { getStrapiImageUrl } from '@/app/[lang]/_utils/getStrapiImageUrl'
 import { strapiServerFetch } from '@/app/[lang]/_utils/strapiServer'
 
@@ -13,7 +14,7 @@ import type { Metadata } from 'next'
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const data = await strapiServerFetch(
-    `posts?filters[slug][$eq]=${encodeURIComponent(slug)}&fields[0]=summary&fields[2]=tags&fields[3]=title&fields[4]=publishedAt&populate[0]=featuredImg`
+    `posts?filters[slug][$eq]=${encodeURIComponent(slug)}&fields[0]=summary&fields[2]=tags&fields[3]=title&fields[4]=createdAt&populate[0]=featuredImg`
   ).then(async (res) => res.json())
 
   const post = data.data[0]
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: post.title,
       description: post.summary,
       type: 'article',
-      publishedTime: post.publishedAt,
+      publishedTime: getPostDate(post),
       authors: ['ShapeShift'],
       tags: Array.isArray(post.tags) ? post.tags : [post.tags],
     },

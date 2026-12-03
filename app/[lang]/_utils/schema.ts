@@ -5,6 +5,7 @@
  ** Supports blog posts, product pages, and organization schema
  ************************************************************************************************/
 
+import { getPostDate } from '@/app/[lang]/_utils/getPostDate'
 import { DISCORD_URL } from '@/app/[lang]/_utils/urls'
 
 import type { TBlogPost, TSupportArticle } from '@/app/[lang]/_components/strapi/types'
@@ -40,8 +41,8 @@ export function generateBlogPostSchema(post: TBlogPost, baseUrl: string): Record
     description: post.summary || '',
     image: imageUrl,
     url: postUrl,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
+    datePublished: getPostDate(post),
+    dateModified: post.updatedAt || getPostDate(post),
     author: {
       '@type': 'Organization',
       name: 'ShapeShift',

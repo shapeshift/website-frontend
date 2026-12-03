@@ -11,6 +11,7 @@ import { LocalizedLink } from '@/app/[lang]/_components/LocalizedLink'
 import { useCachedPosts } from '@/app/[lang]/_contexts/CachedPostsContext'
 import { useFetchPosts } from '@/app/[lang]/_hooks/useFetchPosts'
 import { IconBack } from '@/app/[lang]/_icons/IconBack'
+import { getPostDate } from '@/app/[lang]/_utils/getPostDate'
 import { generateBlogPostSchema } from '@/app/[lang]/_utils/schema'
 
 import type { ReactNode } from 'react'
@@ -64,7 +65,7 @@ export default function BlogPost(): ReactNode {
           <IconBack />
           <span>{'Back'}</span>
         </button>
-        <div className={'no-translate mb-8 text-gray-400'}>{new Date(post.publishedAt).toLocaleDateString()}</div>
+        <div className={'no-translate mb-8 text-gray-400'}>{new Date(getPostDate(post)).toLocaleDateString()}</div>
 
         <div className={'mb-8 flex flex-wrap gap-2'}>
           {post.tags.map((tag: string, index: number) => (
