@@ -114,7 +114,7 @@ export type TBlogPost = {
   content: string
   createdAt: string
   updatedAt: string
-  publishedAt: string
+  publishedAt?: string
   featuredImg: TStrapiImage
   tags: string[]
   type: string[]

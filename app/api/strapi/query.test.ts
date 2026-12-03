@@ -31,7 +31,7 @@ test('preserves the public post, support, newsroom, notification and FAQ queries
   for (const [collection, query] of [
     [
       'posts',
-      'populate[0]=featuredImg&fields[0]=slug&sort[0]=isFeatured:desc&sort[1]=id:desc&filters[tags][$contains]=DeFi',
+      'populate[0]=featuredImg&fields[0]=slug&sort[0]=isFeatured:desc&sort[1]=createdAt:desc&filters[tags][$contains]=DeFi',
     ],
     ['support-articles', 'fields[0]=content&filters[slug][$eq]=recover-wallet&sort[0]=publishedAt:desc'],
     ['newsrooms', 'fields[14]=author&sort[0]=publishedOn:asc&filters[category][$contains]=Press'],

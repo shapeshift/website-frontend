@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { useMemo } from 'react'
 
+import { getPostDate } from '@/app/[lang]/_utils/getPostDate'
 import { getStrapiImageUrl } from '@/app/[lang]/_utils/getStrapiImageUrl'
 
 import { LocalizedLink } from './LocalizedLink'
@@ -72,7 +73,7 @@ function FeaturedPost({ post, className }: { post: TBlogPost; className?: string
       <div className={'col-span-1 ml-6 flex size-full flex-col justify-end gap-2'}>
         <div className={'flex items-center'}>
           {post.type?.length > 1 && <p className={'no-translate mr-2 text-xs text-blue'}>{post?.type.join(', ')}</p>}
-          <p className={'no-translate text-xs text-gray-500'}>{formatDate(post.publishedAt)}</p>
+          <p className={'no-translate text-xs text-gray-500'}>{formatDate(getPostDate(post))}</p>
         </div>
         <div>
           <p className={'no-translate text-[32px] leading-[40px]'}>{post.title}</p>
@@ -124,7 +125,7 @@ function PostCard({ post, className }: { post: TBlogPost; className?: string }):
       <div className={'mt-6 flex flex-col gap-2'}>
         <div className={'flex items-center'}>
           {post.type?.length > 1 && <p className={'no-translate mr-2 text-xs text-blue'}>{post?.type.join(', ')}</p>}
-          <p className={'no-translate text-xs text-gray-500'}>{formatDate(post.publishedAt)}</p>
+          <p className={'no-translate text-xs text-gray-500'}>{formatDate(getPostDate(post))}</p>
         </div>
         <div>
           <p className={'no-translate text-2xl'}>{post.title}</p>

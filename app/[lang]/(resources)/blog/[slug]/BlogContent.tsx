@@ -164,6 +164,16 @@ export function BlogContent({ content }: { content: string }): ReactNode {
             margin-top: 20px;
             margin-bottom: 20px;
           }
+
+          .blog-content iframe {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+          }
+
+          .blog-content figure[data-rt-type='video'] {
+            padding-bottom: 0 !important;
+          }
         `}
       </style>
     </div>

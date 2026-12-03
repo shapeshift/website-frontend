@@ -10,11 +10,11 @@ const imageFields = ['url', 'width', 'height', 'formats']
 
 const policies: Record<string, TContentPolicy> = {
   posts: {
-    fields: ['slug', 'summary', 'title', 'type', 'tags', 'publishedAt', 'isFeatured', 'content'],
+    fields: ['slug', 'summary', 'title', 'type', 'tags', 'createdAt', 'publishedAt', 'isFeatured', 'content'],
     populate: ['featuredImg'],
     populateFields: { featuredImg: imageFields },
     filters: ['filters[slug][$eq]', 'filters[type][$contains]', 'filters[tags][$contains]'],
-    sort: ['isFeatured:desc', 'id:asc', 'id:desc'],
+    sort: ['isFeatured:desc', 'createdAt:asc', 'createdAt:desc', 'id:asc', 'id:desc'],
   },
   newsrooms: {
     fields: [
