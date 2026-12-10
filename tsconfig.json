@@ -31,7 +31,8 @@
 		".next/types/**/*.ts",
 		"next.config.ts",
 		"eslint.config.mjs",
-		"postcss.config.mjs"
+		"postcss.config.mjs",
+		".railway/*.ts"
 	],
 	"exclude": ["node_modules", ".next"]
 }
